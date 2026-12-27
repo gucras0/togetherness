@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Textura propria Mesa Livre, sem arte oficial. AGPL-3.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="modelo_cone" class="modelo_cone tt_able_rotate" width="450" height="900" viewBox="0 0 100 200" overflow="visible">
+<defs><linearGradient id="fogo-cone" x1="50%" y1="0%" x2="50%" y2="100%">
+<stop offset="0%" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="55%" stop-color="#f48c06" stop-opacity=".7"/>
+<stop offset="100%" stop-color="#9d0208" stop-opacity=".35"/></linearGradient>
+<pattern id="salpico-cone" width="14" height="14" patternUnits="userSpaceOnUse">
+<circle cx="3" cy="4" r="1.6" fill="#fff3b0" fill-opacity=".8"/><circle cx="10" cy="11" r="1.1" fill="#370617" fill-opacity=".55"/></pattern></defs>
+<g class="tt_rotor"><path d="M50 2 L98 198 L2 198 Z" fill="url(#fogo-cone)" stroke="#9d0208" stroke-width="2"/>
+<path d="M50 2 L98 198 L2 198 Z" fill="url(#salpico-cone)"/>
+<text x="50" y="150" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="800" fill="#370617">Cone</text></g>
+</svg>

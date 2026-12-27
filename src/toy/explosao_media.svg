@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Textura propria Mesa Livre (gradiente + salpicos), sem arte oficial. AGPL-3.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="explosao_media" class="explosao_media tt_able_rotate" width="600" height="600" viewBox="0 0 100 100" overflow="visible">
+<defs>
+<radialGradient id="fogo-explosao_media" cx="50%" cy="50%" r="50%">
+<stop offset="0%" stop-color="#fff3b0" stop-opacity=".95"/><stop offset="35%" stop-color="#ffb454" stop-opacity=".85"/>
+<stop offset="70%" stop-color="#e85d04" stop-opacity=".65"/><stop offset="100%" stop-color="#9d0208" stop-opacity=".35"/>
+</radialGradient>
+<pattern id="salpico-explosao_media" width="14" height="14" patternUnits="userSpaceOnUse">
+<circle cx="3" cy="4" r="1.6" fill="#fff3b0" fill-opacity=".8"/><circle cx="10" cy="11" r="1.1" fill="#370617" fill-opacity=".55"/>
+<path d="M7 1l1.5 4L7 9 5.5 5z" fill="#ffba08" fill-opacity=".7"/></pattern>
+</defs>
+<g class="tt_rotor"><circle cx="50" cy="50" r="48" fill="url(#fogo-explosao_media)" stroke="#9d0208" stroke-width="2"/>
+<circle cx="50" cy="50" r="48" fill="url(#salpico-explosao_media)"/>
+<text x="50" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" font-weight="800" fill="#370617">Explosão M</text></g>
+</svg>

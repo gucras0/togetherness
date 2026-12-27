@@ -9,6 +9,13 @@
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='black'/%3E%3Ctext x='3' y='26' font-size='26' fill='%23fffff0' font-family='serif' letter-spacing='-5'%3ETT%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="ui.css">
 <link rel="stylesheet" href="fonts/fonts.css">
+<style>
+/* 3D leve da Mesa Livre: botao flutuante, mesa inclinada, sombra nas pecas */
+#btn3d{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:60;min-width:56px;min-height:56px;border-radius:50%;border:2px solid #111;background:#fff;color:#111;font:800 18px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+body.tilt3d #btn3d{background:#e2a93b}
+body.tilt3d #toys-layer{filter:drop-shadow(0 10px 6px rgba(0,0,0,.45))}
+body.tilt3d #stage{background:linear-gradient(180deg,#d8d2c4 0%,#f7f3e8 45%,#efe8d8 100%)}
+</style>
 </head>
 <body>
 
@@ -50,6 +57,8 @@
   <div id="draw-preview"></div>
   <div id="select-preview"></div>
 </div>
+
+<button id="btn3d" aria-label="Ligar ou desligar 3D" onclick="toggle3d()">3D</button>
 
 <!-- ── Identity bar (slides in when menu / panel active) ──────────────────── -->
 <div id="idbar" aria-hidden="true">
@@ -211,6 +220,7 @@ import { resolveJoinIntent }    from './ui_join_dialog.js';
 import * as ExternalServices    from './external_services.js';
 import * as Trace                  from './trace.js';
 import { loadToyRegistry, LOCAL_TOY_REGISTRY_URL } from './toy_registry.js';
+import { setTilt3d, isTilt3d } from './canvas.js';
 
 // Uncaught errors and rejections, including any thrown out of a Yjs observer
 // or the boot below, otherwise reach only the console.
@@ -244,6 +254,7 @@ document.querySelector('#canvas defs')
 
 // Expose UI and App on window so inline onclick handlers in the HTML can reach them.
 // This is the ONLY global we deliberately leak — everything else stays in modules.
+window.toggle3d = () => setTilt3d(!isTilt3d());
 window.UI  = UI;
 window.App = App;
 

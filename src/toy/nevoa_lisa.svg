@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nevoa lisa propria Mesa Livre, sem bolinhas, sem arte oficial. AGPL-3.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" id="nevoa_lisa" class="nevoa_lisa" width="600" height="600" viewBox="0 0 100 100" overflow="visible">
+<defs><linearGradient id="nevoa-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+<stop offset="0%" stop-color="#0b0b12" stop-opacity=".96"/><stop offset="55%" stop-color="#1c1c28" stop-opacity=".94"/>
+<stop offset="100%" stop-color="#050508" stop-opacity=".97"/></linearGradient></defs>
+<g class="tt_rotor"><rect x="1" y="1" width="98" height="98" rx="4" fill="url(#nevoa-grad)" stroke="#555" stroke-width="1"/>
+<text x="50" y="54" text-anchor="middle" font-family="system-ui,sans-serif" font-size="10" fill="#a89c8b">névoa</text></g>
+</svg>

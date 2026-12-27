@@ -8,7 +8,17 @@
       "params": {
         "type": "object",
         "properties": {
-          "color": { "title": "Die color", "type": "string", "format": "color", "default": "#f8f8e5", "x-show": ["add", "edit", "readyMenu:add"] }
+          "color": {
+            "title": "Die color",
+            "type": "string",
+            "format": "color",
+            "default": "#f8f8e5",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          }
         }
       }
     },
@@ -18,9 +28,35 @@
       "params": {
         "type": "object",
         "properties": {
-          "color":        { "title": "Die color", "type": "string", "format": "color", "default": "#f8f8e5", "x-show": ["add", "edit", "readyMenu:add"] },
-          "numFaces":     { "title": "Faces", "type": "integer", "minimum": 2, "maximum": 100, "default": 20, "x-show": ["add"] },
-          "showNumFaces": { "title": "Show face count", "type": "boolean", "default": true, "x-show": ["add"] }
+          "color": {
+            "title": "Die color",
+            "type": "string",
+            "format": "color",
+            "default": "#f8f8e5",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          },
+          "numFaces": {
+            "title": "Faces",
+            "type": "integer",
+            "minimum": 2,
+            "maximum": 100,
+            "default": 20,
+            "x-show": [
+              "add"
+            ]
+          },
+          "showNumFaces": {
+            "title": "Show face count",
+            "type": "boolean",
+            "default": true,
+            "x-show": [
+              "add"
+            ]
+          }
         }
       }
     },
@@ -30,9 +66,37 @@
       "params": {
         "type": "object",
         "properties": {
-          "color":       { "title": "Meeple color", "type": "string", "format": "color", "default": "#e8d800", "x-show": ["add", "edit", "readyMenu:add"] },
-          "size":        { "title": "Size", "type": "integer", "minimum": 1, "maximum": 2, "default": 1, "x-show": ["add"] },
-          "orientation": { "title": "Orientation", "type": "integer", "minimum": 1, "maximum": 2, "default": 1, "x-show": ["add"] }
+          "color": {
+            "title": "Meeple color",
+            "type": "string",
+            "format": "color",
+            "default": "#e8d800",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          },
+          "size": {
+            "title": "Size",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "default": 1,
+            "x-show": [
+              "add"
+            ]
+          },
+          "orientation": {
+            "title": "Orientation",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2,
+            "default": 1,
+            "x-show": [
+              "add"
+            ]
+          }
         }
       }
     },
@@ -42,8 +106,27 @@
       "params": {
         "type": "object",
         "properties": {
-          "color": { "title": "Chip color", "type": "string", "format": "color", "default": "#0808e5", "x-show": ["add", "edit", "readyMenu:add"] },
-          "value": { "title": "Chip value", "type": "integer", "minimum": 1, "maximum": 25, "default": 5, "x-show": ["add"] }
+          "color": {
+            "title": "Chip color",
+            "type": "string",
+            "format": "color",
+            "default": "#0808e5",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          },
+          "value": {
+            "title": "Chip value",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 25,
+            "default": 5,
+            "x-show": [
+              "add"
+            ]
+          }
         }
       }
     },
@@ -53,7 +136,17 @@
       "params": {
         "type": "object",
         "properties": {
-          "color": { "title": "Bag color", "type": "string", "format": "color", "default": "#311", "x-show": ["add", "edit", "readyMenu:add"] }
+          "color": {
+            "title": "Bag color",
+            "type": "string",
+            "format": "color",
+            "default": "#311",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          }
         }
       }
     },
@@ -63,7 +156,12 @@
       "params": {
         "type": "object",
         "properties": {
-          "color": { "type": "string", "format": "color", "default": "#fafafa", "x-show": [] }
+          "color": {
+            "type": "string",
+            "format": "color",
+            "default": "#fafafa",
+            "x-show": []
+          }
         }
       }
     },
@@ -73,7 +171,17 @@
       "params": {
         "type": "object",
         "properties": {
-          "color": { "title": "Cor", "type": "string", "format": "color", "default": "#fde2c8", "x-show": ["add", "edit", "readyMenu:add"] }
+          "color": {
+            "title": "Cor",
+            "type": "string",
+            "format": "color",
+            "default": "#fde2c8",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          }
         }
       }
     },
@@ -83,7 +191,17 @@
       "params": {
         "type": "object",
         "properties": {
-          "color": { "title": "Tray color", "type": "string", "format": "color", "default": "#fefed8", "x-show": ["add", "edit", "readyMenu:add"] }
+          "color": {
+            "title": "Tray color",
+            "type": "string",
+            "format": "color",
+            "default": "#fefed8",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          }
         }
       }
     },
@@ -93,8 +211,27 @@
       "params": {
         "type": "object",
         "properties": {
-          "color": { "title": "Token color", "type": "string", "format": "color", "default": "#fa2020", "x-show": ["add", "edit", "readyMenu:add"] },
-          "value": { "title": "Token style", "type": "integer", "minimum": 0, "maximum": 30, "default": 0, "x-show": ["add"] }
+          "color": {
+            "title": "Token color",
+            "type": "string",
+            "format": "color",
+            "default": "#fa2020",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          },
+          "value": {
+            "title": "Token style",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 30,
+            "default": 0,
+            "x-show": [
+              "add"
+            ]
+          }
         }
       }
     },
@@ -104,9 +241,37 @@
       "params": {
         "type": "object",
         "properties": {
-          "color": { "title": "Back color", "type": "string", "format": "color", "default": "#fa2020", "x-show": ["add", "edit", "readyMenu:add"] },
-          "suit": { "title": "Suit", "type": "integer", "minimum": 1, "maximum": 4, "default": 1, "x-show": ["add"] },
-          "rank": { "title": "Rank", "type": "integer", "minimum": 1, "maximum": 13, "default": 1, "x-show": ["add"] }
+          "color": {
+            "title": "Back color",
+            "type": "string",
+            "format": "color",
+            "default": "#fa2020",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          },
+          "suit": {
+            "title": "Suit",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4,
+            "default": 1,
+            "x-show": [
+              "add"
+            ]
+          },
+          "rank": {
+            "title": "Rank",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 13,
+            "default": 1,
+            "x-show": [
+              "add"
+            ]
+          }
         }
       }
     },
@@ -116,11 +281,52 @@
       "params": {
         "type": "object",
         "properties": {
-          "color":          { "title": "Back color", "type": "string", "format": "color", "default": "#fa2020", "x-show": ["add", "edit", "readyMenu:add"] },
-          "name":           { "title": "Deck name", "type": "string", "default": "", "x-show": ["add", "edit"] },
-          "show_count":     { "title": "Show card count", "type": "boolean", "default": true, "x-show": ["add", "edit"] },
-          "show_deck_name": { "title": "Show deck name", "type": "boolean", "default": true, "x-show": ["add", "edit"] },
-          "start_shuffled": { "title": "Start shuffled", "type": "boolean", "default": true, "x-show": ["add"] }
+          "color": {
+            "title": "Back color",
+            "type": "string",
+            "format": "color",
+            "default": "#fa2020",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          },
+          "name": {
+            "title": "Deck name",
+            "type": "string",
+            "default": "",
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "show_count": {
+            "title": "Show card count",
+            "type": "boolean",
+            "default": true,
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "show_deck_name": {
+            "title": "Show deck name",
+            "type": "boolean",
+            "default": true,
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "start_shuffled": {
+            "title": "Start shuffled",
+            "type": "boolean",
+            "default": true,
+            "x-show": [
+              "add"
+            ]
+          }
         }
       }
     },
@@ -130,9 +336,35 @@
       "params": {
         "type": "object",
         "properties": {
-          "color":      { "title": "Card color", "type": "string", "format": "color", "default": "#f4ffb3", "x-show": ["add", "edit", "readyMenu:add"] },
-          "front_text": { "title": "Front text", "type": "string", "default": "", "x-show": ["add", "edit"] },
-          "back_text":  { "title": "Back text", "type": "string", "default": "", "x-show": ["add", "edit"] }
+          "color": {
+            "title": "Card color",
+            "type": "string",
+            "format": "color",
+            "default": "#f4ffb3",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          },
+          "front_text": {
+            "title": "Front text",
+            "type": "string",
+            "default": "",
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "back_text": {
+            "title": "Back text",
+            "type": "string",
+            "default": "",
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          }
         }
       }
     },
@@ -142,15 +374,97 @@
       "params": {
         "type": "object",
         "properties": {
-          "fill":        { "title": "Full color", "type": "string", "format": "color", "default": "#3b7dd8", "x-show": ["add", "edit", "readyMenu:add"] },
-          "empty_fill":  { "title": "Empty color", "type": "string", "format": "color", "default": "#d9dee7", "x-show": ["add", "edit"] },
-          "bg_fill":     { "title": "Background color", "type": "string", "format": "color", "default": "#f5f6f8", "x-show": ["add", "edit"] },
-          "max":         { "title": "Max value", "type": "integer", "minimum": 1, "maximum": 100, "default": 10, "x-show": ["add", "edit"] },
-          "style":       { "title": "Style", "type": "integer", "minimum": 0, "maximum": 7, "default": 0, "x-show": ["add", "edit"] },
-          "corners":     { "title": "Corners", "type": "integer", "minimum": 0, "maximum": 1, "default": 0, "x-show": ["add", "edit"] },
-          "name":        { "title": "Name", "type": "string", "default": "", "x-show": ["add", "edit"] },
-          "show_name":   { "title": "Show name", "type": "boolean", "default": true, "x-show": ["add", "edit"] },
-          "show_value":  { "title": "Show value", "type": "boolean", "default": true, "x-show": ["add", "edit"] }
+          "fill": {
+            "title": "Full color",
+            "type": "string",
+            "format": "color",
+            "default": "#3b7dd8",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          },
+          "empty_fill": {
+            "title": "Empty color",
+            "type": "string",
+            "format": "color",
+            "default": "#d9dee7",
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "bg_fill": {
+            "title": "Background color",
+            "type": "string",
+            "format": "color",
+            "default": "#f5f6f8",
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "max": {
+            "title": "Max value",
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 100,
+            "default": 10,
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "style": {
+            "title": "Style",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7,
+            "default": 0,
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "corners": {
+            "title": "Corners",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 1,
+            "default": 0,
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "name": {
+            "title": "Name",
+            "type": "string",
+            "default": "",
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "show_name": {
+            "title": "Show name",
+            "type": "boolean",
+            "default": true,
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "show_value": {
+            "title": "Show value",
+            "type": "boolean",
+            "default": true,
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          }
         }
       }
     },
@@ -160,9 +474,37 @@
       "params": {
         "type": "object",
         "properties": {
-          "fill":      { "title": "Front color", "type": "string", "format": "color", "default": "#e8d9b5", "x-show": ["add", "edit", "readyMenu:add"] },
-          "back_fill": { "title": "Back color", "type": "string", "format": "color", "default": "#8a7445", "x-show": ["add", "edit"] },
-          "positions": { "title": "Positions", "type": "integer", "minimum": 0, "maximum": 9, "default": 1, "x-show": ["add"] }
+          "fill": {
+            "title": "Front color",
+            "type": "string",
+            "format": "color",
+            "default": "#e8d9b5",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          },
+          "back_fill": {
+            "title": "Back color",
+            "type": "string",
+            "format": "color",
+            "default": "#8a7445",
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "positions": {
+            "title": "Positions",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9,
+            "default": 1,
+            "x-show": [
+              "add"
+            ]
+          }
         }
       }
     },
@@ -172,9 +514,37 @@
       "params": {
         "type": "object",
         "properties": {
-          "fill":      { "title": "Front color", "type": "string", "format": "color", "default": "#e8d9b5", "x-show": ["add", "edit", "readyMenu:add"] },
-          "back_fill": { "title": "Back color", "type": "string", "format": "color", "default": "#8a7445", "x-show": ["add", "edit"] },
-          "positions": { "title": "Positions", "type": "integer", "minimum": 0, "maximum": 7, "default": 1, "x-show": ["add"] }
+          "fill": {
+            "title": "Front color",
+            "type": "string",
+            "format": "color",
+            "default": "#e8d9b5",
+            "x-show": [
+              "add",
+              "edit",
+              "readyMenu:add"
+            ]
+          },
+          "back_fill": {
+            "title": "Back color",
+            "type": "string",
+            "format": "color",
+            "default": "#8a7445",
+            "x-show": [
+              "add",
+              "edit"
+            ]
+          },
+          "positions": {
+            "title": "Positions",
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 7,
+            "default": 1,
+            "x-show": [
+              "add"
+            ]
+          }
         }
       }
     },
@@ -190,9 +560,27 @@
       "params": {
         "type": "object",
         "properties": {
-          "name":           { "title": "Deck name", "type": "string", "x-show": ["edit"] },
-          "show_count":     { "title": "Show card count", "type": "boolean", "x-show": ["edit"] },
-          "show_deck_name": { "title": "Show deck name", "type": "boolean", "x-show": ["edit"] }
+          "name": {
+            "title": "Deck name",
+            "type": "string",
+            "x-show": [
+              "edit"
+            ]
+          },
+          "show_count": {
+            "title": "Show card count",
+            "type": "boolean",
+            "x-show": [
+              "edit"
+            ]
+          },
+          "show_deck_name": {
+            "title": "Show deck name",
+            "type": "boolean",
+            "x-show": [
+              "edit"
+            ]
+          }
         }
       }
     },
@@ -200,6 +588,46 @@
       "label": "Stack",
       "file": "stack.svg",
       "palette": false
+    },
+    "explosao_pequena": {
+      "label": "Explosão Pequena",
+      "file": "explosao_pequena.svg",
+      "params": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "explosao_media": {
+      "label": "Explosão Média",
+      "file": "explosao_media.svg",
+      "params": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "explosao_grande": {
+      "label": "Explosão Grande",
+      "file": "explosao_grande.svg",
+      "params": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "modelo_cone": {
+      "label": "Modelo de Cone",
+      "file": "modelo_cone.svg",
+      "params": {
+        "type": "object",
+        "properties": {}
+      }
+    },
+    "nevoa_lisa": {
+      "label": "Névoa lisa",
+      "file": "nevoa_lisa.svg",
+      "params": {
+        "type": "object",
+        "properties": {}
+      }
     }
   }
 }

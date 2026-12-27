@@ -59,6 +59,13 @@ const TRIPLE_TAP_SLOP = 16;
 // Internal
 let App      = null;
 let _view    = { x: 0, y: 0, scale: 1 };  // canvas transform
+// 3D leve (Mesa Livre): inclina a mesa comprimindo o eixo Y da vista.
+// O toque continua certo porque toCanvas e os arrastos dividem por scaleY().
+let _tilt3d = false;
+const TILT_3D = 0.62;
+function scaleY() { return _view.scale * (_tilt3d ? TILT_3D : 1); }
+export function setTilt3d(on) { _tilt3d = !!on; document.body.classList.toggle('tilt3d', _tilt3d); applyViewTransform(); return _tilt3d; }
+export function isTilt3d() { return _tilt3d; }
 let _svgEl   = null;
 let _stageEl    = null;
 // All layers that move with the view transform, in DOM order.
@@ -140,12 +147,12 @@ export function resetView() {
 export function centerOn(cx, cy) {
   const r = _stageEl.getBoundingClientRect();
   _view.x = r.width  / 2 - cx * _view.scale;
-  _view.y = r.height / 2 - cy * _view.scale;
+  _view.y = r.height / 2 - cy * scaleY();
   applyViewTransform();
 }
 
 function applyViewTransform() {
-  const tf = `translate(${_view.x} ${_view.y}) scale(${_view.scale})`;
+  const tf = `translate(${_view.x} ${_view.y}) scale(${_view.scale} ${scaleY()})`;
   for (const layer of _transformedLayers) layer.setAttribute('transform', tf);
   // #background-layer's rect stays untransformed and pinned to the full
   // viewport (see init()). To still read as panning/zooming with everything
@@ -163,7 +170,7 @@ function applyViewTransform() {
 function toCanvas(clientX, clientY) {
   return {
     x: (clientX - _view.x) / _view.scale,
-    y: (clientY - _view.y) / _view.scale,
+    y: (clientY - _view.y) / scaleY(),
   };
 }
 
@@ -469,12 +476,12 @@ function onPointerMove(e) {
       const stageRect = _stageEl.getBoundingClientRect();
       const sx = Math.min(e.clientX, _view.x + d.ox * _view.scale) - stageRect.left;
       const sy = Math.min(e.clientY, _view.y + d.oy * _view.scale) - stageRect.top;
-      App.showDragBox('draw', sx, sy, w * _view.scale, h * _view.scale);
+      App.showDragBox('draw', sx, sy, w * _view.scale, h * scaleY());
     } else if (d.type === 'circle') {
       const r = Math.hypot(p.x - d.ox, p.y - d.oy);
       const sx = (_view.x + d.ox * _view.scale) - r * _view.scale - _stageEl.getBoundingClientRect().left;
-      const sy = (_view.y + d.oy * _view.scale) - r * _view.scale - _stageEl.getBoundingClientRect().top;
-      App.showDragBox('draw', sx, sy, r * 2 * _view.scale, r * 2 * _view.scale);
+      const sy = (_view.y + d.oy * scaleY()) - r * scaleY() - _stageEl.getBoundingClientRect().top;
+      App.showDragBox('draw', sx, sy, r * 2 * _view.scale, r * 2 * scaleY());
     }
     return;
   }
@@ -529,7 +536,7 @@ function onPointerMove(e) {
     const ref = ToolMode._moveRef;
     if (!ref.moved && !pastDragThreshold(e, ref)) return;
     const ddx = (e.clientX - ref.sx) / _view.scale;
-    const ddy = (e.clientY - ref.sy) / _view.scale;
+    const ddy = (e.clientY - ref.sy) / scaleY();
     ref.moved = true;
     App.moveMulti(ddx, ddy);
     return;
@@ -561,9 +568,9 @@ function onPointerMove(e) {
 
       const candidates = App.getBoxCandidates({
         x:      (Math.min(e.clientX, ref.sx) - _view.x) / _view.scale,
-        y:      (Math.min(e.clientY, ref.sy) - _view.y) / _view.scale,
+        y:      (Math.min(e.clientY, ref.sy) - _view.y) / scaleY(),
         width:  sw / _view.scale,
-        height: sh / _view.scale,
+        height: sh / scaleY(),
       });
       App.broadcastCandidates(candidates);
     }
@@ -660,7 +667,7 @@ function onPointerUp(e) {
       } else {
         const ref = ToolMode._moveRef;
         const ddx = (e.clientX - ref.sx) / _view.scale;
-        const ddy = (e.clientY - ref.sy) / _view.scale;
+        const ddy = (e.clientY - ref.sy) / scaleY();
         App.commitMultiMove(ddx, ddy);
       }
     } else {
@@ -696,9 +703,9 @@ function onPointerUp(e) {
       App.clearBoxCandidates();
       App.commitMultiSelect?.({
         x:        (Math.min(e.clientX, ref.sx) - _view.x) / _view.scale,
-        y:        (Math.min(e.clientY, ref.sy) - _view.y) / _view.scale,
+        y:        (Math.min(e.clientY, ref.sy) - _view.y) / scaleY(),
         width:    Math.abs(e.clientX - ref.sx) / _view.scale,
-        height:   Math.abs(e.clientY - ref.sy) / _view.scale,
+        height:   Math.abs(e.clientY - ref.sy) / scaleY(),
         additive: ref.additive ?? false,
       });
     }

@@ -59,11 +59,29 @@ const TRIPLE_TAP_SLOP = 16;
 // Internal
 let App      = null;
 let _view    = { x: 0, y: 0, scale: 1 };  // canvas transform
-// 3D leve (Mesa Livre): inclina a mesa comprimindo o eixo Y da vista.
-// O toque continua certo porque toCanvas e os arrastos dividem por scaleY().
+// 3D com perspectiva de verdade (Mesa Livre): o CSS inclina o palco
+// (perspective + rotateX em index.html) e o toque faz a conta inversa
+// (desprojetar3d) para o dedo pegar a peca onde ela aparece. Sem achatar:
+// longe encolhe mais que perto. Miniatura contra-inclina para ficar em pe.
 let _tilt3d = false;
-const TILT_3D = 0.62;
-function scaleY() { return _view.scale * (_tilt3d ? TILT_3D : 1); }
+const PERSP_D = 900, PERSP_GRAUS = 38;
+const _cos = Math.cos(PERSP_GRAUS * Math.PI / 180), _sin = Math.sin(PERSP_GRAUS * Math.PI / 180);
+function scaleY() { return _view.scale; }
+function centroPalco() { const r = _stageEl?.getBoundingClientRect(); return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: 0, y: 0 }; }
+// tela -> plano da mesa (inversa do rotateX com perspectiva)
+function desprojetar3d(clientX, clientY) {
+  if (!_tilt3d) return { x: clientX, y: clientY };
+  const c = centroPalco(), dx = clientX - c.x, dy = clientY - c.y;
+  const Y = dy * PERSP_D / (_cos * PERSP_D + dy * _sin);
+  return { x: c.x + dx * (PERSP_D - Y * _sin) / PERSP_D, y: c.y + Y };
+}
+// plano da mesa -> tela (ida, para caixa de arrasto e centro)
+function projetar3d(px, py) {
+  if (!_tilt3d) return { x: px, y: py };
+  const c = centroPalco(), X = px - c.x, Y = py - c.y, k = PERSP_D / (PERSP_D - Y * _sin);
+  return { x: c.x + X * k, y: c.y + Y * _cos * k };
+}
+export function toCanvasPoint(clientX, clientY) { return toCanvas(clientX, clientY); }
 export function setTilt3d(on) { _tilt3d = !!on; document.body.classList.toggle('tilt3d', _tilt3d); applyViewTransform(); return _tilt3d; }
 export function isTilt3d() { return _tilt3d; }
 let _svgEl   = null;
@@ -147,7 +165,7 @@ export function resetView() {
 export function centerOn(cx, cy) {
   const r = _stageEl.getBoundingClientRect();
   _view.x = r.width  / 2 - cx * _view.scale;
-  _view.y = r.height / 2 - cy * scaleY();
+  _view.y = r.height / 2 - cy * _view.scale;
   applyViewTransform();
 }
 
@@ -168,10 +186,17 @@ function applyViewTransform() {
 }
 
 function toCanvas(clientX, clientY) {
-  return {
-    x: (clientX - _view.x) / _view.scale,
-    y: (clientY - _view.y) / scaleY(),
-  };
+  const q = desprojetar3d(clientX, clientY);
+  return { x: (q.x - _view.x) / _view.scale, y: (q.y - _view.y) / _view.scale };
+}
+function deltaCanvas(sx, sy, ex, ey) {
+  const a = toCanvas(sx, sy), b = toCanvas(ex, ey);
+  return { x: b.x - a.x, y: b.y - a.y };
+}
+function rectCanvas(sx, sy, ex, ey) {
+  const a = toCanvas(sx, sy), b = toCanvas(ex, ey);
+  return { x: Math.min(a.x, b.x), y: Math.min(a.y, b.y),
+           width: Math.abs(b.x - a.x), height: Math.abs(b.y - a.y) };
 }
 
 // ── Cursor ────────────────────────────────────────────────────────────────────
@@ -459,9 +484,12 @@ function onPointerMove(e) {
     const m2     = mid(pts[0], pts[1]);
     const sv     = ToolMode._startView;
     let   scale  = Math.max(0.25, Math.min(5, sv.scale * (d / ToolMode._startDist)));
-    _view.scale  = scale;
-    _view.x = m2.x - (ToolMode._startMid.x - sv.x) * (scale / sv.scale);
-    _view.y = m2.y - (ToolMode._startMid.y - sv.y) * (scale / sv.scale);
+    const antes = { ..._view }; _view = { ...sv };
+    const ancora = toCanvas(ToolMode._startMid.x, ToolMode._startMid.y);
+    _view = antes; _view.scale = scale;
+    const q = desprojetar3d(m2.x, m2.y);
+    _view.x = q.x - ancora.x * scale;
+    _view.y = q.y - ancora.y * scale;
     applyViewTransform();
     return;
   }
@@ -474,14 +502,18 @@ function onPointerMove(e) {
       const w = Math.abs(p.x - d.ox), h = Math.abs(p.y - d.oy);
       // Rubber-band preview: an HTML box over the canvas, in stage px
       const stageRect = _stageEl.getBoundingClientRect();
-      const sx = Math.min(e.clientX, _view.x + d.ox * _view.scale) - stageRect.left;
-      const sy = Math.min(e.clientY, _view.y + d.oy * _view.scale) - stageRect.top;
-      App.showDragBox('draw', sx, sy, w * _view.scale, h * scaleY());
+      const canto = projetar3d(_view.x + x * _view.scale, _view.y + y * _view.scale);
+      const canto2 = projetar3d(_view.x + (x + w) * _view.scale, _view.y + (y + h) * _view.scale);
+      App.showDragBox('draw', Math.min(canto.x, canto2.x) - stageRect.left,
+        Math.min(canto.y, canto2.y) - stageRect.top,
+        Math.abs(canto2.x - canto.x), Math.abs(canto2.y - canto.y));
     } else if (d.type === 'circle') {
       const r = Math.hypot(p.x - d.ox, p.y - d.oy);
-      const sx = (_view.x + d.ox * _view.scale) - r * _view.scale - _stageEl.getBoundingClientRect().left;
-      const sy = (_view.y + d.oy * scaleY()) - r * scaleY() - _stageEl.getBoundingClientRect().top;
-      App.showDragBox('draw', sx, sy, r * 2 * _view.scale, r * 2 * scaleY());
+      const c1 = projetar3d(_view.x + (d.ox - r) * _view.scale, _view.y + (d.oy - r) * _view.scale);
+      const c2 = projetar3d(_view.x + (d.ox + r) * _view.scale, _view.y + (d.oy + r) * _view.scale);
+      App.showDragBox('draw', Math.min(c1.x, c2.x) - _stageEl.getBoundingClientRect().left,
+        Math.min(c1.y, c2.y) - _stageEl.getBoundingClientRect().top,
+        Math.abs(c2.x - c1.x), Math.abs(c2.y - c1.y));
     }
     return;
   }
@@ -535,8 +567,7 @@ function onPointerMove(e) {
   if (ToolMode._gesture === 'multi-move' && ToolMode._moveRef) {
     const ref = ToolMode._moveRef;
     if (!ref.moved && !pastDragThreshold(e, ref)) return;
-    const ddx = (e.clientX - ref.sx) / _view.scale;
-    const ddy = (e.clientY - ref.sy) / scaleY();
+    const { x: ddx, y: ddy } = deltaCanvas(ref.sx, ref.sy, e.clientX, e.clientY);
     ref.moved = true;
     App.moveMulti(ddx, ddy);
     return;
@@ -548,8 +579,9 @@ function onPointerMove(e) {
     if (Math.abs(ddx) > DRAG_THRESHOLD || Math.abs(ddy) > DRAG_THRESHOLD) {
       ref.moved   = true;
       _stageEl.classList.add('dragging');
-      _view.x = ToolMode._startView.x + ddx;
-      _view.y = ToolMode._startView.y + ddy;
+      const a = desprojetar3d(ref.sx, ref.sy), b = desprojetar3d(e.clientX, e.clientY);
+      _view.x = ToolMode._startView.x + (b.x - a.x);
+      _view.y = ToolMode._startView.y + (b.y - a.y);
       applyViewTransform();
     }
   }
@@ -566,12 +598,7 @@ function onPointerMove(e) {
       const sh = Math.abs(ddy);
       App.showDragBox('select', sx, sy, sw, sh);
 
-      const candidates = App.getBoxCandidates({
-        x:      (Math.min(e.clientX, ref.sx) - _view.x) / _view.scale,
-        y:      (Math.min(e.clientY, ref.sy) - _view.y) / scaleY(),
-        width:  sw / _view.scale,
-        height: sh / scaleY(),
-      });
+      const candidates = App.getBoxCandidates(rectCanvas(ref.sx, ref.sy, e.clientX, e.clientY));
       App.broadcastCandidates(candidates);
     }
   }
@@ -666,8 +693,7 @@ function onPointerUp(e) {
         App.cancelMultiMove(pointerPath(e.clientX, e.clientY));
       } else {
         const ref = ToolMode._moveRef;
-        const ddx = (e.clientX - ref.sx) / _view.scale;
-        const ddy = (e.clientY - ref.sy) / scaleY();
+        const { x: ddx, y: ddy } = deltaCanvas(ref.sx, ref.sy, e.clientX, e.clientY);
         App.commitMultiMove(ddx, ddy);
       }
     } else {
@@ -701,13 +727,8 @@ function onPointerUp(e) {
       App.select(null);
     } else {
       App.clearBoxCandidates();
-      App.commitMultiSelect?.({
-        x:        (Math.min(e.clientX, ref.sx) - _view.x) / _view.scale,
-        y:        (Math.min(e.clientY, ref.sy) - _view.y) / scaleY(),
-        width:    Math.abs(e.clientX - ref.sx) / _view.scale,
-        height:   Math.abs(e.clientY - ref.sy) / scaleY(),
-        additive: ref.additive ?? false,
-      });
+      App.commitMultiSelect?.({ ...rectCanvas(ref.sx, ref.sy, e.clientX, e.clientY),
+        additive: ref.additive ?? false });
     }
   }
 
@@ -903,12 +924,16 @@ function onWheel(e) {
     // Zoom centred on cursor
     const factor = Math.exp(-e.deltaY * 0.0015);
     const scale  = Math.max(0.25, Math.min(5, _view.scale * factor));
-    _view.x = e.clientX - (e.clientX - _view.x) * (scale / _view.scale);
-    _view.y = e.clientY - (e.clientY - _view.y) * (scale / _view.scale);
+    const ancora = toCanvas(e.clientX, e.clientY);
+    const q = desprojetar3d(e.clientX, e.clientY);
     _view.scale = scale;
+    _view.x = q.x - ancora.x * scale;
+    _view.y = q.y - ancora.y * scale;
   } else {
-    _view.x -= e.deltaX;
-    _view.y -= e.deltaY;
+    const a = desprojetar3d(e.clientX, e.clientY);
+    const b = desprojetar3d(e.clientX - e.deltaX, e.clientY - e.deltaY);
+    _view.x += b.x - a.x;
+    _view.y += b.y - a.y;
   }
   applyViewTransform();
 }

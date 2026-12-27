@@ -15,7 +15,9 @@
 body.tilt3d #btn3d{background:#e2a93b}
 body.tilt3d #toys-layer{filter:drop-shadow(0 10px 6px rgba(0,0,0,.45))}
 body.tilt3d #stage{background:linear-gradient(180deg,#b9c4a8 0%,#d8e2c4 38%,#f7f3e8 62%,#efe8d8 100%)}
-body.tilt3d .foto_mini .tt_rotor{transform:scaleY(1.61);transform-origin:50% 100%;transform-box:fill-box}
+body.tilt3d #stage{perspective:900px}
+body.tilt3d #canvas{transform:rotateX(38deg);transform-origin:50% 50%}
+body.tilt3d .foto_mini .tt_rotor{transform:scaleY(1.27);transform-origin:50% 100%;transform-box:fill-box}
 </style>
 </head>
 <body>
@@ -221,7 +223,7 @@ import { resolveJoinIntent }    from './ui_join_dialog.js';
 import * as ExternalServices    from './external_services.js';
 import * as Trace                  from './trace.js';
 import { loadToyRegistry, LOCAL_TOY_REGISTRY_URL } from './toy_registry.js';
-import { setTilt3d, isTilt3d, getView } from './canvas.js';
+import { setTilt3d, isTilt3d, getView, toCanvasPoint } from './canvas.js';
 import { instalar as instalarFoto } from './foto_gerador.js';
 
 // Uncaught errors and rejections, including any thrown out of a Yjs observer
@@ -259,7 +261,7 @@ document.querySelector('#canvas defs')
 window.toggle3d = () => setTilt3d(!isTilt3d());
 window.UI  = UI;
 window.App = App;
-instalarFoto(App, () => { const v = getView(); return [(innerWidth / 2 - v.x) / v.scale, (innerHeight / 2 - v.y) / (v.scale * (isTilt3d() ? 0.62 : 1))]; });
+instalarFoto(App, () => { const c = toCanvasPoint(innerWidth / 2, innerHeight / 2); return [c.x, c.y]; });
 
 // ── Identity ────────────────────────────────────────────────────────────────
 // Persistent identity lives in localStorage

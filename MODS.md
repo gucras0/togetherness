@@ -6,10 +6,12 @@ Mods adicionados aqui, código e texturas próprios, sem arte ou texto de livro:
 
 - **Bandeja Traço Savage Worlds** (`src/toy/tray_sw.svg`): dado da característica
   + Dado Selvagem, explosão no máximo, falha crítica, ampliações, coringa manual.
-- **3D leve** (`src/canvas.js`, botão flutuante em `src/index.html`): inclina a
-  mesa comprimindo o eixo Y da vista; o toque continua certo porque a conversão
-  de coordenadas divide pela escala Y inclinada. Sem biblioteca 3D pesada,
-  para rodar no celular.
+- **3D com perspectiva** (`src/canvas.js`, botão flutuante em `src/index.html`):
+  perspectiva do próprio navegador (CSS `perspective` + `rotateX(38deg)`),
+  fundo afunilando para longe, sem biblioteca pesada. O toque faz a conta
+  inversa (`desprojetar3d`) em arrasto, zoom, seleção e caixa, para o dedo
+  pegar a peça onde ela aparece; miniatura com foto contra-inclina para
+  ficar em pé. Campo no Moto G15 frio: NÃO PROVADO.
 - **Explosão Pequena / Média / Grande e Modelo de Cone**
   (`src/toy/explosao_*.svg`, `src/toy/modelo_cone.svg`): modelos com textura
   própria de fogo (gradiente + salpicos em SVG).
@@ -21,7 +23,7 @@ Mods adicionados aqui, código e texturas próprios, sem arte ou texto de livro:
   guardada só no aparelho, nunca na mesa compartilhada; links Google Imagens,
   Gemini, ChatGPT, Bing Image Creator e dados no random.org. Material externo
   auditado em 27/12/2026; SVG da miniatura escrito aqui no mesmo formato.
-  No 3D, a miniatura com foto contra-achata (scaleY) para ficar em pé.
+  No 3D, a miniatura com foto contra-inclina (scaleY 1,27) para ficar em pé.
 
 Licenças conferidas: pacote oficial Savage Pathfinder (Foundry/Roll20) é pago e
 a Fan License da Pinnacle exclui cenários e propriedades licenciadas, por isso

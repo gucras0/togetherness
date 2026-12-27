@@ -15,6 +15,13 @@ Mods adicionados aqui, código e texturas próprios, sem arte ou texto de livro:
   própria de fogo (gradiente + salpicos em SVG).
 - **Névoa lisa** (`src/toy/nevoa_lisa.svg`): cobertura em gradiente liso,
   sem círculos.
+- **Botão 📷 foto/gerador** (`src/foto_gerador.js`, `src/toy/foto_mini.svg`):
+  foto do aparelho vira miniatura em pé ou fundo, reduzida antes de viajar
+  para os outros jogadores; gerar com chave Gemini/OpenAI da própria pessoa,
+  guardada só no aparelho, nunca na mesa compartilhada; links Google Imagens,
+  Gemini, ChatGPT, Bing Image Creator e dados no random.org. Material externo
+  auditado em 27/12/2026; SVG da miniatura escrito aqui no mesmo formato.
+  No 3D, a miniatura com foto contra-achata (scaleY) para ficar em pé.
 
 Licenças conferidas: pacote oficial Savage Pathfinder (Foundry/Roll20) é pago e
 a Fan License da Pinnacle exclui cenários e propriedades licenciadas, por isso

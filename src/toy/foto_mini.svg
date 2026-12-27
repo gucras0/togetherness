@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Miniatura com foto propria Mesa Livre. AGPL-3.0 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="foto_mini" class="foto_mini tt_able_rotate" width="100" height="120" viewBox="0 0 100 120" overflow="visible">
+  <script type="text/javascript" data-namespace="foto_mini"><![CDATA[
+var foto_mini = {
+  initialize: function(elem, options = {}) {
+    const img = elem.querySelector('.foto_img');
+    const foto = typeof options.foto === 'string' ? options.foto : '';
+    if (img && /^data:image\/(jpeg|png|webp|gif);base64,/.test(foto)) {
+      img.setAttribute('href', foto);
+      img.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', foto);
+    }
+  }
+}
+  ]]></script>
+  <g class="tt_rotor">
+    <ellipse cx="50" cy="112" rx="34" ry="7" fill="#111" opacity="0.35"/>
+    <ellipse cx="50" cy="108" rx="30" ry="6" fill="#2e4a22" stroke="#111" stroke-width="2"/>
+    <image class="foto_img" x="10" y="4" width="80" height="104" preserveAspectRatio="xMidYMax meet"/>
+    <rect x="10" y="4" width="80" height="104" fill="none" stroke="#111" stroke-width="1" opacity="0.25"/>
+  </g>
+</svg>

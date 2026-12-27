@@ -14,7 +14,8 @@
 #btn3d{position:fixed;left:calc(12px + env(safe-area-inset-left));top:calc(12px + env(safe-area-inset-top));z-index:60;min-width:56px;min-height:56px;border-radius:50%;border:2px solid #111;background:#fff;color:#111;font:800 18px system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.35)}
 body.tilt3d #btn3d{background:#e2a93b}
 body.tilt3d #toys-layer{filter:drop-shadow(0 10px 6px rgba(0,0,0,.45))}
-body.tilt3d #stage{background:linear-gradient(180deg,#d8d2c4 0%,#f7f3e8 45%,#efe8d8 100%)}
+body.tilt3d #stage{background:linear-gradient(180deg,#b9c4a8 0%,#d8e2c4 38%,#f7f3e8 62%,#efe8d8 100%)}
+body.tilt3d .foto_mini .tt_rotor{transform:scaleY(1.61);transform-origin:50% 100%;transform-box:fill-box}
 </style>
 </head>
 <body>
@@ -220,7 +221,8 @@ import { resolveJoinIntent }    from './ui_join_dialog.js';
 import * as ExternalServices    from './external_services.js';
 import * as Trace                  from './trace.js';
 import { loadToyRegistry, LOCAL_TOY_REGISTRY_URL } from './toy_registry.js';
-import { setTilt3d, isTilt3d } from './canvas.js';
+import { setTilt3d, isTilt3d, getView } from './canvas.js';
+import { instalar as instalarFoto } from './foto_gerador.js';
 
 // Uncaught errors and rejections, including any thrown out of a Yjs observer
 // or the boot below, otherwise reach only the console.
@@ -257,6 +259,7 @@ document.querySelector('#canvas defs')
 window.toggle3d = () => setTilt3d(!isTilt3d());
 window.UI  = UI;
 window.App = App;
+instalarFoto(App, () => { const v = getView(); return [(innerWidth / 2 - v.x) / v.scale, (innerHeight / 2 - v.y) / (v.scale * (isTilt3d() ? 0.62 : 1))]; });
 
 // ── Identity ────────────────────────────────────────────────────────────────
 // Persistent identity lives in localStorage

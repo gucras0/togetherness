@@ -621,6 +621,7 @@
         "properties": {}
       }
     },
+    "foto_mini": {"label": "Miniatura com foto", "file": "foto_mini.svg", "params": {"type": "object", "properties": {"foto": {"title": "Foto", "type": "string", "default": "", "x-show": []}}}},
     "nevoa_lisa": {
       "label": "Névoa lisa",
       "file": "nevoa_lisa.svg",

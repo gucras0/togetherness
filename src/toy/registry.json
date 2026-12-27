@@ -67,6 +67,16 @@
         }
       }
     },
+    "tray_sw": {
+      "label": "Traço Savage Worlds",
+      "file": "tray_sw.svg",
+      "params": {
+        "type": "object",
+        "properties": {
+          "color": { "title": "Cor", "type": "string", "format": "color", "default": "#fde2c8", "x-show": ["add", "edit", "readyMenu:add"] }
+        }
+      }
+    },
     "tray_sum": {
       "label": "Sum Tray",
       "file": "tray_sum.svg",
